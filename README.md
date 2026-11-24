@@ -272,6 +272,14 @@ A busca de contatos pelos chats do WhatsApp às vezes falha, então existe uma a
 - **Limite de aparelhos atingido**: remova algum aparelho existente em **Configurações → Aparelhos conectados** no celular.
 - **Mensagens não carregam**: após a autenticação inicial, pode levar alguns minutos até o histórico carregar.
 - **WhatsApp fora de sincronia**: apague `whatsapp-bridge/store/messages.db` e `whatsapp-bridge/store/whatsapp.db` e reinicie o bridge para reautenticar do zero.
+- **Bridge não conecta e o log mostra `Client outdated (405) connect failure`**: o WhatsApp recusa versões antigas da biblioteca [whatsmeow](https://github.com/tulir/whatsmeow). Não é problema de sessão e reescanear o QR não resolve. Atualize a biblioteca e recompile:
+  ```bash
+  cd whatsapp-bridge
+  go get go.mau.fi/whatsmeow@latest && go mod tidy
+  go build -o wa-bridge-bin .
+  systemctl --user restart whatsapp-bridge.service
+  ```
+  Depois, se o log pedir (`Device logged out, please scan QR code`), escaneie o QR: `journalctl --user -u whatsapp-bridge.service -o cat -n 70 -f` mostra o código sem o prefixo do journal. Confirme com `wpp status` (`connected` e `logged_in` verdadeiros).
 - **Indicador mostra "sem sessão" (amarelo) mesmo com o serviço ativo**: normalmente é a sessão expirada (~20 dias) — use "Ver logs" pra confirmar, e rode o bridge em primeiro plano uma vez pra reescanear o QR code.
 
 ## Licença
