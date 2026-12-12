@@ -8,6 +8,9 @@
 .wab-bar.wab-st-on   { border-color: {{green}}; color: {{green}}; }
 .wab-bar.wab-st-conv { border-color: {{green}}; color: {{green}}; background-color: rgba({{green.rgb}}, 0.22); }
 .wab-bar.wab-st-err  { border-color: {{red}}; color: {{red}}; }
+/* barra lateral: o Dash to Panel põe padding 8px 0 no anel e no ícone, o que deformaria o anel (o #panel vence a regra dele) */
+#panel.dashtopanelMainPanel.vertical .panel-button .wab-bar { padding: 2px; margin: 8px 2px; }
+#panel.dashtopanelMainPanel.vertical .panel-button .wab-bar-icon { padding: 0 6px; margin: 0 4px; }
 
 /* ---- menu ---- */
 .wab-item { padding: 0 14px 12px; }
@@ -15,8 +18,8 @@
 .wab-root { width: 340px; spacing: 0; }
 
 /* cabeçalho */
-.wab-head { spacing: 10px; padding: 10px 0 8px; }
-.wab-avatar { width: 38px; height: 38px; border-radius: 100px; background-color: rgba({{surface1.rgb}}, 0.6); }
+.wab-head { spacing: 10px; padding: 10px 12px; margin-bottom: 4px; border-radius: 16px; background-color: rgba({{base.rgb}}, 0.72); border: 1px solid rgba({{text.rgb}}, 0.10); }
+.wab-avatar { width: 38px; height: 38px; border-radius: 12px; background-color: rgba({{crust.rgb}}, 0.55); }
 .wab-avatar-icon { icon-size: 20px; }
 .wab-avatar.wab-st-off  { color: {{overlay1}}; }
 .wab-avatar.wab-st-warn { color: {{yellow}}; background-color: rgba({{yellow.rgb}}, 0.16); }
@@ -33,7 +36,7 @@
 .wab-pill-off  { color: {{subtext0}}; background-color: rgba({{overlay1.rgb}}, 0.22); }
 
 /* seções (cartões) */
-.wab-section { background-color: rgba({{surface0.rgb}}, 0.45); border-radius: 12px; padding: 10px 12px; margin-top: 8px; spacing: 6px; }
+.wab-section { background-color: rgba({{base.rgb}}, 0.72); border: 1px solid rgba({{text.rgb}}, 0.10); border-radius: 16px; padding: 12px 14px; margin-top: 8px; spacing: 6px; }
 .wab-section-head { spacing: 8px; }
 .wab-section-title { font-size: 0.72em; font-weight: 700; color: {{lavender}}; text-transform: uppercase; letter-spacing: 1px; }
 .wab-row { spacing: 8px; }
@@ -49,15 +52,15 @@
 .wab-dot-err  { background-color: {{red}}; }
 .wab-dot-off  { background-color: {{overlay1}}; }
 .wab-chips { spacing: 6px; }
-.wab-chip { spacing: 5px; padding: 2px 8px; border-radius: 100px; background-color: rgba({{surface1.rgb}}, 0.6); }
+.wab-chip { spacing: 5px; padding: 2px 8px; border-radius: 100px; background-color: rgba({{crust.rgb}}, 0.55); }
 .wab-chip-text { font-size: 0.78em; font-weight: 600; color: {{text}}; }
 
 /* botões */
-.wab-btn { padding: 5px 11px; border-radius: 8px; font-weight: 700; color: {{text}}; background-color: {{surface0}}; border: 2px solid transparent; }
+.wab-btn { padding: 6px 12px; border-radius: 12px; font-weight: 700; color: {{text}}; background-color: rgba({{base.rgb}}, 0.72); border: 1px solid rgba({{text.rgb}}, 0.10); }
 .wab-btn:hover { background-color: {{surface1}}; }
 .wab-btn:focus { border-color: {{accent}}; }
-.wab-btn-main { background-color: {{accent}}; color: {{base}}; }
-.wab-btn-main:hover { background-color: {{lavender}}; }
+.wab-btn-main { background-gradient-start: {{accent}}; background-gradient-end: {{lavender}}; background-gradient-direction: horizontal; color: {{accent_ink}}; border-color: transparent; }
+.wab-btn-main:hover { background-gradient-start: {{lavender}}; background-gradient-end: {{lavender}}; }
 .wab-btn-sm { padding: 3px 8px; font-size: 0.88em; }
 .wab-foot { spacing: 6px; margin-top: 10px; }
 .wab-foot .wab-btn { text-align: center; }
@@ -80,7 +83,7 @@
 .wab-ellipsis { max-width: 130px; }
 
 /* seletor segmentado off / rascunho / auto */
-.wab-seg { spacing: 2px; padding: 2px; border-radius: 12px; background-color: rgba({{surface0.rgb}}, 0.45); }
+.wab-seg { spacing: 2px; padding: 2px; border-radius: 12px; background-color: rgba({{crust.rgb}}, 0.55); }
 .wab-seg-btn { padding: 3px 8px; border-radius: 8px; font-size: 0.82em; font-weight: 700; color: {{subtext0}}; border: 1px solid transparent; }
 .wab-seg-btn:hover { background-color: rgba({{surface1.rgb}}, 0.55); }
 .wab-seg-btn:focus { border-color: {{accent}}; }
