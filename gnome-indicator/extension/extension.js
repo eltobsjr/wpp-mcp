@@ -39,7 +39,7 @@ function button(text, cls, onClick) {
 function section(title) {
     const box = new St.BoxLayout({vertical: true, style_class: 'wab-section'});
     const head = new St.BoxLayout({style_class: 'wab-section-head'});
-    const t = label(title, 'wab-section-title', {x_expand: true});
+    const t = label(title.toLocaleUpperCase(), 'wab-section-title', {x_expand: true});
     head.add_child(t);
     box.add_child(head);
     return {box, head};
@@ -101,7 +101,7 @@ class WhatsAppBridgeIndicator extends PanelMenu.Button {
         this._avatar = new St.Bin({
             style_class: 'wab-avatar wab-st-off', y_align: Clutter.ActorAlign.CENTER,
             child: new St.Icon({
-                gicon: Gio.FileIcon.new(Gio.File.new_for_path(`${this._ext.path}/icons/whatsapp-bridge-symbolic.svg`)),
+                gicon: Gio.FileIcon.new(Gio.File.new_for_path(`${this._ext.path}/icons/chat-symbolic.svg`)),
                 style_class: 'wab-avatar-icon',
             }),
         });
@@ -241,6 +241,7 @@ class WhatsAppBridgeIndicator extends PanelMenu.Button {
         this._bridgeText.text = _(s.label.split(' · ')[0]);
         this._bridgeHint.text = running ? _('serviço ativo') : _('serviço parado');
         this._bridgeBtn.label = this._pending ? _('Aguarde…') : running ? _('Desligar') : _('Ligar');
+        if (running) this._bridgeBtn.remove_style_class_name('wab-btn-main'); else this._bridgeBtn.add_style_class_name('wab-btn-main');
         this._bridgeBtn.reactive = !this._pending;
         this._switch.state = !!this._conv?.enabled;
         this._switchBtn.reactive = !this._pending;
