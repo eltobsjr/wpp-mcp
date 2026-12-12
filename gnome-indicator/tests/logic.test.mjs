@@ -52,7 +52,7 @@ test('parseDoctor lê OK, AVISO e FALHA, com detalhe entre parênteses aninhados
 test('doctorChips e resumo', () => {
     const r = parseDoctor(DOC);
     assert.deepEqual(doctorChips(r), {vigia: 'ok', openbot: 'falha', rotina: 'ok'});
-    assert.match(doctorSummary(r), /1 problema\(s\): OpenBot/);
+    assert.match(doctorSummary(r), /1 problema: OpenBot/);
     assert.equal(doctorSummary(parseDoctor('OK a (b)')), 'Tudo certo');
     assert.equal(doctorSummary([]), '');
     assert.deepEqual(doctorChips([]), {vigia: 'desconhecido', openbot: 'desconhecido', rotina: 'desconhecido'});

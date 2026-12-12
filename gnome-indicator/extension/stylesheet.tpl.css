@@ -59,8 +59,8 @@
 .wab-btn { padding: 6px 12px; border-radius: 12px; font-weight: 700; color: {{text}}; background-color: rgba({{surface0.rgb}}, 0.9); border: 1px solid transparent; }
 .wab-btn:hover { background-color: rgba({{surface1.rgb}}, 0.9); }
 .wab-btn:focus { border-color: {{accent}}; }
-.wab-btn-main { background-gradient-start: {{accent}}; background-gradient-end: {{lavender}}; background-gradient-direction: horizontal; color: {{accent_ink}}; border-color: transparent; }
-.wab-btn-main:hover { background-gradient-start: {{lavender}}; background-gradient-end: {{lavender}}; }
+.wab-btn-main { background-color: {{accent}}; color: {{accent_ink}}; border-color: transparent; }
+.wab-btn-main:hover { background-color: {{lavender}}; }
 .wab-btn-sm { padding: 3px 8px; font-size: 0.88em; }
 .wab-foot { spacing: 6px; margin-top: 10px; }
 .wab-foot .wab-btn { text-align: center; }

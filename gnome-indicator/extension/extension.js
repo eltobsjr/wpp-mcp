@@ -193,6 +193,7 @@ class WhatsAppBridgeIndicator extends PanelMenu.Button {
 
         // rodapé
         const foot = new St.BoxLayout({style_class: 'wab-foot'});
+        foot.layout_manager.homogeneous = true; // três botões da mesma largura
         const mk = (text, fn) => {
             const b = button(text, '', fn);
             b.x_expand = true;
@@ -236,9 +237,10 @@ class WhatsAppBridgeIndicator extends PanelMenu.Button {
         this._sub.text = subtitle(st, this._served(), _);
 
         const running = this._service === 'active' || this._service === 'activating';
-        const dotCls = {off: 'off', pending: 'warn', starting: 'warn', disconnected: 'warn', on: 'ok', convOn: 'ok', problem: 'err', error: 'err'}[st];
+        // a seção Bridge fala só da conexão: com o modo conversacional em falha, a conexão segue boa (verde)
+        const dotCls = {off: 'off', pending: 'warn', starting: 'warn', disconnected: 'warn', on: 'ok', convOn: 'ok', problem: 'ok', error: 'err'}[st];
         this._dot.style_class = `wab-dot wab-dot-${dotCls}`;
-        this._bridgeText.text = _(s.label.split(' · ')[0]);
+        this._bridgeText.text = st === 'problem' ? _('Conectado') : _(s.label.split(' · ')[0]);
         this._bridgeHint.text = running ? _('serviço ativo') : _('serviço parado');
         this._bridgeBtn.label = this._pending ? _('Aguarde…') : running ? _('Desligar') : _('Ligar');
         if (running) this._bridgeBtn.remove_style_class_name('wab-btn-main'); else this._bridgeBtn.add_style_class_name('wab-btn-main');
@@ -449,7 +451,7 @@ class WhatsAppBridgeIndicator extends PanelMenu.Button {
         }
         this._count.text = searching
             ? _('%d resultado(s) de %d contatos').format(rows.length, this._contacts.length)
-            : _('%d atendido(s) de %d contatos · busque para ver os outros').format(rows.length, this._contacts.length);
+            : (rows.length === 1 ? _('%d atendido de %d contatos · busque para ver os outros') : _('%d atendidos de %d contatos · busque para ver os outros')).format(rows.length, this._contacts.length);
     }
 
     _contactRow(c) {

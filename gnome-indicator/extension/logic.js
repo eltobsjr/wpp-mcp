@@ -63,8 +63,8 @@ export function doctorSummary(items) {
     const falhas = items.filter(i => i.status === 'falha').length;
     const avisos = items.filter(i => i.status === 'aviso').length;
     if (falhas)
-        return `${falhas} problema(s): ${items.filter(i => i.status === 'falha').map(i => i.label).join('; ')}`;
-    return avisos ? `Tudo certo (${avisos} aviso(s))` : 'Tudo certo';
+        return `${falhas} ${falhas === 1 ? 'problema' : 'problemas'}: ${items.filter(i => i.status === 'falha').map(i => i.label).join('; ')}`;
+    return avisos ? `Tudo certo (${avisos} ${avisos === 1 ? 'aviso' : 'avisos'})` : 'Tudo certo';
 }
 
 // ---- contatos ----
@@ -118,7 +118,8 @@ export function contextArgs(phone, text) {
 }
 
 export function subtitle(state, served, tr = x => x) {
-    const base = tr(STATES[state]?.label ?? '');
+    // no cabeçalho, o estado curto; a seção Bridge mostra a conexão
+    const base = state === 'problem' ? tr('Modo conversacional com falha') : tr(STATES[state]?.label ?? '');
     if (state === 'on' || state === 'convOn' || state === 'problem')
         return `${base} · ${served} contato${served === 1 ? '' : 's'} atendido${served === 1 ? '' : 's'}`;
     return base;
