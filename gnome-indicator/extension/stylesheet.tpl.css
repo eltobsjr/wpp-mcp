@@ -1,3 +1,4 @@
+/* @id whatsapp-bridge */
 /* WhatsApp Bridge — tokens do tema (Eltob Indicator Design v1). Nada de hex aqui; o instalador gera o stylesheet.css. */
 
 /* ---- ícone no painel: ícone de 18 px sem pílula, na cor do estado (padrão Eltob) ---- */
@@ -87,3 +88,7 @@
 /* confirmação do modo automático e editor de contexto */
 .wab-confirm { spacing: 8px; padding: 12px; margin: 0; border-radius: 12px; background-color: rgba({{yellow.rgb}}, 0.16); border: 0; }
 .wab-ctx { spacing: 8px; margin: 0; }
+
+/* @tema moldura */
+.em-painel .wab-hint { font-size: 15px; color: {{subtext0}}; }
+/* @fim */

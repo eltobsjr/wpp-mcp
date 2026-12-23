@@ -16,6 +16,8 @@ import * as MessageTray from 'resource:///org/gnome/shell/ui/messageTray.js';
 
 import {Wpp} from './wpp.js';
 import {Bridge, openLogsTerminal} from './bridge.js';
+import {Tema} from './tema.js';
+import {painel} from './painel.js';
 import {
     MODES, MODE_LABEL, MODE_NAME, STATES, deriveState, parseDoctor, doctorChips, doctorSummary,
     initial, formatPhone, servedContacts, visibleContacts, modeArgs, contextArgs, subtitle, validPhone,
@@ -560,11 +562,13 @@ export default class WhatsAppBridgeExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
         this._posHandler = this._settings.connect('changed::panel-position', () => this._reposition());
+        this._tema = new Tema('whatsapp-bridge');
         this._create();
     }
 
     _create() {
-        this._indicator = new Indicator(this);
+        const ind = this._indicator = new Indicator(this);
+        ind.eltobPainel = p => painel(ind, p, () => this._tema?.nome !== 'atual');
         switch (this._settings.get_string('panel-position')) {
         case 'left':
             Main.panel.addToStatusArea(this.uuid, this._indicator, -1, 'left');
@@ -590,6 +594,8 @@ export default class WhatsAppBridgeExtension extends Extension {
         }
         this._indicator?.destroy();
         this._indicator = null;
+        this._tema?.destroy();
+        this._tema = null;
         this._settings = null;
     }
 }

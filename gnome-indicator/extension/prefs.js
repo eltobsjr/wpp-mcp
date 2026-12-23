@@ -3,6 +3,7 @@ import Gtk from 'gi://Gtk';
 import Gio from 'gi://Gio';
 
 import {ExtensionPreferences, gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+import {grupoTema} from './tema-prefs.js';
 
 export default class WhatsAppBridgePrefs extends ExtensionPreferences {
     fillPreferencesWindow(window) {
@@ -14,6 +15,7 @@ export default class WhatsAppBridgePrefs extends ExtensionPreferences {
             icon_name: 'preferences-desktop-display-symbolic',
         });
         window.add(page);
+        page.add(grupoTema('whatsapp-bridge'));
 
         // =================== Posição na barra (seletor visual) ===================
         const posGroup = new Adw.PreferencesGroup({
