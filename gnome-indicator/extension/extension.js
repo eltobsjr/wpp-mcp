@@ -232,7 +232,7 @@ class WhatsAppBridgeIndicator extends PanelMenu.Button {
         const s = STATES[st];
         this._bar.style_class = `wab-bar ${s.cls}`;
         this._avatar.style_class = `wab-avatar ${s.cls}`;
-        this._pill.text = _(s.pill);
+        this._pill.text = _(s.pill).toLocaleUpperCase();
         this._pill.style_class = `wab-pill ${s.pillCls}`;
         this._sub.text = subtitle(st, this._served(), _);
 
