@@ -90,5 +90,31 @@
 .wab-ctx { spacing: 8px; margin: 0; }
 
 /* @tema moldura */
+/* Só aparência, com as mesmas peças do Clássico. Gerado por eltob-ui/scripts/desenho.py: mude lá. */
+.wab-title { font-size: 18px; }
+.wab-sub, .wab-hint, .wab-chip-text { font-size: 13px; }
+.wab-text { font-size: 15px; }
+.wab-section-title { font-size: 13px; letter-spacing: 0; }
+.wab-avatar { border-radius: 14px; }
+.wab-section { background-color: rgba({{veu.rgb}}, 0.07); border: 1px solid transparent; border-radius: 18px; }
+.wab-seg { background-color: rgba({{veu.rgb}}, 0.07); border-radius: 14px; }
+.wab-seg-btn { border-radius: 11px; color: {{text}}; }
+.wab-seg-btn:hover { background-color: rgba({{veu.rgb}}, 0.12); color: {{text}}; }
+.wab-seg-btn:focus { background-color: rgba({{veu.rgb}}, 0.12); }
+.wab-seg-btn.wab-seg-on { background-color: {{accent}}; color: {{accent_ink}}; border-color: transparent; }
+.wab-btn { background-color: rgba({{veu.rgb}}, 0.09); border-radius: 14px; }
+.wab-btn:hover { background-color: rgba({{veu.rgb}}, 0.17); }
+.wab-btn:focus { box-shadow: inset 0 0 0 2px {{accent}}; }
+.wab-btn-main { background-color: {{accent}}; color: {{accent_ink}}; }
+.wab-btn-main:hover { background-color: {{accent_press}}; }
+.wab-btn-main:focus { background-color: {{accent_press}}; }
+.wab-crow-info { border-radius: 14px; }
+.wab-crow-info:hover { background-color: rgba({{veu.rgb}}, 0.12); }
+.wab-entry { background-color: rgba({{veu.rgb}}, 0.09); border-color: transparent; border-radius: 14px; font-size: 14px; }
+.wab-entry:focus { border-color: {{accent}}; }
+.wab-chip { background-color: rgba({{veu.rgb}}, 0.09); }
+.wab-btn-sm { border-radius: 11px; }
+.wab-confirm { border-radius: 14px; }
+.wab-switch-btn:focus { border-color: {{accent}}; }
 .em-painel .wab-hint { font-size: 15px; color: {{subtext0}}; }
 /* @fim */

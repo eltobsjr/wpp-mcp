@@ -60,3 +60,11 @@ Formato dos logs: `YYYY-MM-DD - Título.md`
 3. Implementar
 4. Rodar `go build` (bridge) / `python3 -m py_compile` (núcleo Python) / `node --check` (indicador) no que for tocado
 5. Atualizar devtrack ao final da sessão
+
+## Tema e base comum (Eltob UI)
+- Id do tema: `whatsapp-bridge`. Instalada por **cópia**. Cadastro em `~/dev/linux/eltob-ui/extensoes.json`.
+- O menu tem dois desenhos, Moldura (padrão) e Clássico, com **os mesmos controles**. Sem escolha gravada, vale a Moldura.
+- `tema.js`, `base.js` e `tema-prefs.js` são cópias: edite em `eltob-ui/ui/` e rode `eltob sincroniza`.
+- Só nomes de cor no `stylesheet.tpl.css`. O bloco entre as marcas de `@tema moldura` gerado por `eltob-ui/scripts/desenho.py` não se edita aqui.
+- Vale para `gnome-indicator/`.
+- Testar e instalar: `eltob testar whatsapp-bridge`, `eltob instalar whatsapp-bridge` (guarda ponto de volta).
