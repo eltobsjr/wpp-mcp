@@ -31,7 +31,7 @@ export class Wpp {
             try {
                 proc = new Gio.Subprocess({
                     argv: [bin, ...args],
-                    flags: Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE,
+                    flags: Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE | Gio.SubprocessFlags.INHERIT_FDS,  // ver base.js
                 });
                 proc.init(this._cancel);
             } catch (e) {

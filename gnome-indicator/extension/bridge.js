@@ -12,6 +12,8 @@ function exec(argv, {stdout = true, stderr = false, cancellable = null} = {}) {
             let flags = Gio.SubprocessFlags.NONE;
             flags |= stdout ? Gio.SubprocessFlags.STDOUT_PIPE : Gio.SubprocessFlags.STDOUT_SILENCE;
             flags |= stderr ? Gio.SubprocessFlags.STDERR_PIPE : Gio.SubprocessFlags.STDERR_SILENCE;
+            // sem INHERIT_FDS cada programa para a tela uns 11 ms (ver base.js)
+            flags |= Gio.SubprocessFlags.INHERIT_FDS;
             const proc = new Gio.Subprocess({argv, flags});
             proc.init(cancellable);
             proc.communicate_utf8_async(null, cancellable, (p, res) => {
